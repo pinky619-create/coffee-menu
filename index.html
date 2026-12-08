@@ -84,6 +84,7 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .k.iced{background:#e4eef5;color:#2f6589}
 .k.jar,.k.bag{background:#efe7de;color:var(--brown)}
 .px .v{font:600 20px Montserrat,sans-serif;font-variant-numeric:tabular-nums;text-align:end;color:var(--ink)}
+.px .v small.w{margin:0 0 0 2px}
 .px .v small{font-size:12px;font-weight:500;color:var(--mute);margin-inline-end:3px}
 .item h3 .go{color:var(--brown);font-weight:400;margin-inline-start:6px}
 .empty{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--mute)}
@@ -109,7 +110,8 @@ footer{flex:none;display:flex;align-items:center;justify-content:space-between;g
 .sheet h3{margin:0;font-size:30px;line-height:1.2}
 .sheet .flv{font-size:17px;color:var(--ink);margin-top:14px}
 .spec{display:grid;grid-template-columns:7.5em 1fr;gap:8px 14px;margin:22px 0;padding:18px 0;border-block:1px solid var(--line);font-size:16px}
-.spec dt{color:var(--mute)}.spec dd{margin:0}
+.spec dt{color:var(--mute)}
+.spec.t{margin:6px 0 0;padding:0;border:0}.spec dd{margin:0}
 .sheet h4{margin:20px 0 6px;font-size:16px;color:var(--brown)}
 .sheet p{margin:0;font-size:16px;line-height:1.75}
 .sheet .px{display:flex;gap:28px;justify-content:flex-start;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
@@ -151,22 +153,40 @@ footer{flex:none;display:flex;align-items:center;justify-content:space-between;g
    ============================================================ */
 const BEANS = [
 /* ---- 現有手沖咖啡（award 可留空 null；沒有故事的品項，詳細頁會自動略過該段） ---- */
-{id:'M01',show:true,tags:[],hot:360,iced:380,jar:1680,alt:'1,300m',
+{id:'M01',show:true,tags:[],hot:360,iced:380,jar:1680,jarW:'100g',alt:'1,300m',
  award:{zh:'2026 最佳台灣咖啡公開賽 優勝',en:'Best of Taiwan 26 Winner',ja:'2026 ベスト・オブ・台湾 優勝'},
- name:{zh:'台灣 阿里山 皇家藝伎莊園',en:'Taiwan Alishan, Royal Geisha Estate',ja:'台湾阿里山・皇家ゲイシャコーヒー'},
+ name:{zh:'嘉義・阿里山・特富野・皇家藝伎莊園',en:'Taiwan Alishan, Royal Geisha Estate',ja:'台湾阿里山・皇家ゲイシャコーヒー'},
  origin:{zh:'台灣・阿里山',en:'Alishan, Taiwan',ja:'台湾・阿里山'},
  variety:{zh:'藝伎',en:'Geisha',ja:'ゲイシャ種'},process:{zh:'蜜處理',en:'Honey Process',ja:'ハニープロセス'},
- flavor:{zh:['橙花','蜂蜜','甘草'],en:['Orange Blossom','Honey','Licorice'],ja:['オレンジブロッサム','ハチミツ','リコリス']}},
+ roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},
+ flavor:{zh:['橙花','香瓜','蜂蜜','香草'],en:['Orange Blossom','Melon','Honey','Vanilla'],ja:['オレンジブロッサム','メロン','ハチミツ','バニラ']},
+ taste:{zh:'花香細緻、香瓜清甜、甜感柔和圓潤',en:'Delicate florals, fresh melon sweetness, soft and rounded.',ja:'繊細な花の香り、メロンの爽やかな甘さ、やわらかく丸みのある甘み。'},
+ finish:{zh:'蜂蜜甜感延續、帶有淡雅香草氣息',en:'Lingering honey sweetness with a subtle hint of vanilla.',ja:'ハチミツの甘さが続き、ほのかにバニラが香ります。'},
+ intro:{zh:'這支是 Best of Taiwan 2026 優勝豆款。來自阿里山特富野皇家莊園，海拔約1,300公尺，以藝伎品種進行蜜處理。整體帶有細緻花香與香瓜果香，伴隨蜂蜜般的柔和甜感，尾韻帶有香草氣息，風味細緻且甜感明顯，很適合想體驗台灣高山精品藝伎的客人。',
+  en:'A Best of Taiwan 2026 winner from the Royal Estate in Tefuye, Alishan, grown at about 1,300 m — a honey-processed Geisha. Delicate florals and melon fruitiness meet a soft, honey-like sweetness, finishing with a touch of vanilla. Refined and clearly sweet, it is perfect for experiencing Taiwan’s high-mountain specialty Geisha.',
+  ja:'ベスト・オブ・台湾 2026 優勝豆。阿里山・特富野の皇家農園、標高約1,300mで育ったゲイシャのハニープロセスです。繊細な花の香りとメロンの果実味に、ハチミツのようなやわらかな甘さ、余韻にはバニラの香り。繊細で甘みがはっきりしており、台湾の高山スペシャルティ・ゲイシャを味わいたい方にぴったりです。'}},
 {id:'M02',show:true,tags:[],hot:320,iced:340,jar:null,alt:'1,200m',award:null,
- name:{zh:'嘉義 阿里山 仙井咖啡莊園',en:'Taiwan Alishan, Xianjing Coffee Estate',ja:'台湾阿里山・仙井コーヒー荘園'},
- origin:{zh:'台灣・嘉義阿里山',en:'Alishan, Chiayi, Taiwan',ja:'台湾・嘉義 阿里山'},
+ name:{zh:'嘉義・阿里山・仙井咖啡莊園',en:'Taiwan Alishan, Xianjing Coffee Estate',ja:'台湾阿里山・仙井コーヒー荘園'},
+ origin:{zh:'台灣・阿里山',en:'Alishan, Taiwan',ja:'台湾・阿里山'},
  variety:{zh:'藝伎',en:'Geisha',ja:'ゲイシャ種'},process:{zh:'水洗',en:'Washed Process',ja:'ウォッシュド'},
- flavor:{zh:['焦糖','仙草','蜜香紅茶'],en:['Caramel','Mesona','Honey Black Tea'],ja:['キャラメル','仙草','蜜香紅茶']}},
-{id:'M03',show:true,tags:[],hot:220,iced:240,jar:null,bag:900,alt:'2,300m',award:null,
- name:{zh:'哥倫比亞 娜玲瓏 花境處理站',en:'Colombia, Nariño Floral Station',ja:'コロンビア ナリーニョ花境処理場'},
- origin:{zh:'哥倫比亞・娜玲瓏',en:'Nariño, Colombia',ja:'コロンビア・ナリーニョ'},
+ roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},
+ flavor:{zh:['蜜桃','焦糖','仙草','蜜香紅茶'],en:['Peach','Caramel','Mesona','Honey Black Tea'],ja:['ピーチ','キャラメル','仙草','蜜香紅茶']},
+ taste:{zh:'蜜桃果香柔和、甜感圓潤、茶感細緻',en:'Soft peach fruitiness, rounded sweetness and a delicate tea-like character.',ja:'やわらかな桃の果実感、丸みのある甘さ、繊細な紅茶感。'},
+ finish:{zh:'蜜香紅茶韻明顯、焦糖甜感延續',en:'A distinct honey-black-tea finish with lingering caramel sweetness.',ja:'蜜香紅茶の余韻がはっきりと感じられ、キャラメルの甘さが続きます。'},
+ intro:{zh:'這支來自阿里山仙井咖啡莊園的藝伎水洗豆，帶有蜜桃的柔和果香與焦糖甜感，後段可以感受到蜜香紅茶般的細緻茶韻，整體甜感圓潤、風味乾淨，很適合喜歡茶感與柔和果香的客人。',
+  en:'A washed Geisha from Xianjing Coffee Estate in Alishan, with soft peach fruitiness and caramel sweetness, followed by a delicate honey-black-tea character. Rounded, sweet and clean — ideal if you enjoy tea-like coffees with gentle fruit.',
+  ja:'阿里山・仙井コーヒー荘園のゲイシャ ウォッシュド。桃のやわらかな果実感とキャラメルの甘さに、後半は蜜香紅茶のような繊細な茶の余韻。丸みのある甘さとクリーンな味わいで、紅茶感ややさしい果実味がお好きな方におすすめです。'}},
+{id:'M03',show:true,tags:[],hot:220,iced:240,jar:null,bag:900,bagW:'225g',alt:'2,300m',award:null,
+ name:{zh:'哥倫比亞 花境處理站',en:'Colombia, Nariño Floral Station',ja:'コロンビア ナリーニョ花境処理場'},
+ origin:{zh:'南美洲・哥倫比亞・娜玲瓏（Nariño）',en:'Nariño, Colombia, South America',ja:'南米・コロンビア・ナリーニョ'},
  variety:{zh:'藝伎',en:'Geisha',ja:'ゲイシャ種'},process:{zh:'水洗',en:'Washed Process',ja:'ウォッシュド'},
- flavor:{zh:['薰衣草','佛手柑','伯爵茶'],en:['Lavender','Bergamot','Earl Grey Tea'],ja:['ラベンダー','ベルガモット','アールグレイティー']}},
+ roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},
+ flavor:{zh:['薰衣草','佛手柑','伯爵茶'],en:['Lavender','Bergamot','Earl Grey Tea'],ja:['ラベンダー','ベルガモット','アールグレイティー']},
+ taste:{zh:'花香細緻、茶感清雅，口感乾淨柔順',en:'Delicate florals and an elegant tea-like character; clean and smooth.',ja:'繊細な花の香りと上品な紅茶感。クリーンでなめらかな口当たり。'},
+ finish:{zh:'伯爵茶韻延續、佛手柑香氣細緻',en:'Lingering Earl Grey notes with a delicate bergamot aroma.',ja:'アールグレイの余韻が続き、ベルガモットの香りが繊細に残ります。'},
+ intro:{zh:'這支是哥倫比亞2,300公尺高海拔的藝伎水洗豆，有薰衣草與佛手柑香氣，喝起來帶有伯爵茶般的茶感，整體乾淨細緻，很適合喜歡花香、茶感咖啡的客人。',
+  en:'A washed Geisha grown at 2,300 m in Colombia, with lavender and bergamot aromas and an Earl Grey–like tea character. Clean and delicate overall — ideal if you enjoy floral, tea-like coffees.',
+  ja:'コロンビア標高2,300mで育ったゲイシャのウォッシュド。ラベンダーとベルガモットの香りに、アールグレイのような紅茶感。全体にクリーンで繊細、花の香りや紅茶のようなコーヒーがお好きな方におすすめです。'}},
 /* ---- 2026 臺灣咖啡國際競標邀請賽 拍賣批次 ---- */
 {id:'T013',show:true,tags:[],rank:'01',lot:'T013',hot:900,iced:920,jar:5000,alt:'1,300m',harvest:'2026.03–04',producer:'林言謙',
  name:{zh:'向陽台灣咖啡',en:'Sunlit Taiwan Coffee Farm',ja:'向陽台湾コーヒー'},
@@ -238,13 +258,13 @@ const BEANS = [
 
 const UI={
  zh:{t1:'臺灣精品莊園 手沖咖啡',sec:'本季手沖咖啡',auc:'2026 臺灣國際競標',all:'全部',rec:'推薦',new:'新品',
-  hot:'熱',iced:'冰',jar:'豆罐',bag:'豆袋',g_auc:'2026 臺灣咖啡國際競標邀請賽・拍賣批次',g_sel:'精選莊園手沖',tap:'點選查看莊園故事',origin:'產區',producer:'生產者',alt:'海拔',variety:'品種',process:'處理法',harvest:'採收',lot:'批次',
+  hot:'熱',iced:'冰',jar:'豆罐',bag:'豆袋',roastL:'烘焙度',tasting:'風味描述',tasteL:'口感',finishL:'尾韻',introL:'風味介紹',g_auc:'2026 臺灣咖啡國際競標邀請賽・拍賣批次',g_sel:'精選莊園手沖',tap:'點選查看莊園故事',origin:'產區',producer:'生產者',alt:'海拔',variety:'品種',process:'處理法',harvest:'採收',lot:'批次',
   story:'莊園特色與故事',proc:'處理細節',empty:'目前沒有符合的品項',foot:'價格以現場為準，點餐與結帳請洽服務人員。',close:'關閉'},
  en:{t1:'Taiwan Specialty Estate Pour Over',sec:'This Season’s Pour Over',auc:'2026 Taiwan Auction',all:'All',rec:'Recommended',new:'New',
-  hot:'Hot',iced:'Iced',jar:'Bean Jar',bag:'Bean Bag',g_auc:'2026 Taiwan Coffee International Auction · Lots',g_sel:'Estate Selection',tap:'Tap for the estate story',origin:'Origin',producer:'Producer',alt:'Altitude',variety:'Variety',process:'Process',harvest:'Harvest',lot:'Lot',
+  hot:'Hot',iced:'Iced',jar:'Bean Jar',bag:'Bean Bag',roastL:'Roast',tasting:'Tasting Notes',tasteL:'Palate',finishL:'Finish',introL:'About This Coffee',g_auc:'2026 Taiwan Coffee International Auction · Lots',g_sel:'Estate Selection',tap:'Tap for the estate story',origin:'Origin',producer:'Producer',alt:'Altitude',variety:'Variety',process:'Process',harvest:'Harvest',lot:'Lot',
   story:'About the estate',proc:'Processing',empty:'No items match',foot:'Prices are subject to change. Please order and pay with our staff.',close:'Close'},
  ja:{t1:'台湾スペシャルティ農園 ハンドドリップ',sec:'今季のハンドドリップ',auc:'2026 台湾オークション',all:'すべて',rec:'おすすめ',new:'新商品',
-  hot:'ホット',iced:'アイス',jar:'豆（缶）',bag:'豆（袋）',g_auc:'2026 台湾コーヒー国際オークション・出品ロット',g_sel:'厳選農園ハンドドリップ',tap:'タップして農園ストーリーを見る',origin:'産地',producer:'生産者',alt:'標高',variety:'品種',process:'精製',harvest:'収穫',lot:'ロット',
+  hot:'ホット',iced:'アイス',jar:'豆（缶）',bag:'豆（袋）',roastL:'焙煎度',tasting:'テイスティング',tasteL:'口当たり',finishL:'余韻',introL:'このコーヒーについて',g_auc:'2026 台湾コーヒー国際オークション・出品ロット',g_sel:'厳選農園ハンドドリップ',tap:'タップして農園ストーリーを見る',origin:'産地',producer:'生産者',alt:'標高',variety:'品種',process:'精製',harvest:'収穫',lot:'ロット',
   story:'農園の特徴とストーリー',proc:'精製の詳細',empty:'該当する商品がありません',foot:'価格は店頭表示をご確認ください。ご注文・お会計はスタッフまでお声がけください。',close:'閉じる'}
 };
 const GROUP_ORDER=['auc','sel'];  // 頁面順序：auc＝競標批次、sel＝精選莊園
@@ -271,9 +291,10 @@ const ICO={
 const lab=(k,t)=>`<span class="k ${k}">${ICO[k]}${t[k]}</span>`;
 const badge=(b,t)=>{const a=b.rank?`<span>${t.auc}</span><b>Rank ${esc(b.rank)}</b>`:b.award?`<b>${esc(b.award[lang])}</b>`:'';const g=tags(b,t);return a||g?`<div class="badge">${a}${g}</div>`:'';};
 const nt=n=>`<small>NT$</small>${n.toLocaleString()}`;
+const ntw=(b,k)=>nt(b[k])+(b[k+'W']?`<small class="w">/${esc(b[k+'W'])}</small>`:'');
 
 function prices(b,t){
-  return ['hot','iced','jar','bag'].filter(k=>b[k]!=null).map(k=>`${lab(k,t)}<span class="v">${nt(b[k])}</span>`).join('');
+  return ['hot','iced','jar','bag'].filter(k=>b[k]!=null).map(k=>`${lab(k,t)}<span class="v">${ntw(b,k)}</span>`).join('');
 }
 function tags(b,t){
   return b.tags.map(g=>`<span class="tg ${g==='new'?'new':''}">${t[g]}</span>`).join('');
@@ -306,7 +327,7 @@ function render(){
      ${badge(b,t)}
      <h3>${esc(b.name[lang])}<span class="go">›</span></h3>
      ${lang==='zh'?`<div class="sub">${esc(b.name.en)}</div>`:''}
-     <div class="meta"><span>${esc(b.variety[lang])}</span><span>${esc(b.process[lang])}</span><span class="en">${esc(b.alt)}</span></div>
+     <div class="meta"><span>${esc(b.variety[lang])}</span><span>${esc(b.process[lang])}</span><span class="en">${esc(b.alt)}</span>${b.roast?`<span>${esc(b.roast[lang])}</span>`:''}</div>
      <div class="flv">${b.flavor[lang].map(esc).join(lang==='en'?', ':'、')}</div>
     </div>
     <div class="px">${prices(b,t)}</div>
@@ -325,13 +346,16 @@ function openDetail(i){
     <dt>${t.alt}</dt><dd>${esc(b.alt)}</dd>
     <dt>${t.variety}</dt><dd>${esc(b.variety[lang])}</dd>
     <dt>${t.process}</dt><dd>${esc(b.process[lang])}</dd>
+    ${b.roast?`<dt>${t.roastL}</dt><dd>${esc(b.roast[lang])}</dd>`:''}
     ${b.harvest?`<dt>${t.harvest}</dt><dd>${esc(b.harvest)}</dd>`:''}
     ${lang==='en'||!b.producer?'':`<dt>${t.producer}</dt><dd>${esc(b.producer)}</dd>`}
     ${b.lot?`<dt>${t.lot}</dt><dd>${esc(b.lot)}</dd>`:''}
    </dl>
+   ${b.taste?`<h4>${t.tasting}</h4><dl class="spec t"><dt>${t.tasteL}</dt><dd>${esc(b.taste[lang])}</dd><dt>${t.finishL}</dt><dd>${esc(b.finish[lang])}</dd></dl>`:''}
+   ${b.intro?`<h4>${t.introL}</h4><p>${esc(b.intro[lang])}</p>`:''}
    ${b.story?`<h4>${t.story}</h4><p>${esc(b.story[lang])}</p>`:''}
    ${b.proc?`<h4>${t.proc}</h4><p>${esc(b.proc[lang])}</p>`:''}
-   <div class="px">${['hot','iced','jar','bag'].filter(k=>b[k]!=null).map(k=>`<div>${lab(k,t)}<span class="v">${nt(b[k])}</span></div>`).join('')}</div>`;
+   <div class="px">${['hot','iced','jar','bag'].filter(k=>b[k]!=null).map(k=>`<div>${lab(k,t)}<span class="v">${ntw(b,k)}</span></div>`).join('')}</div>`;
   $('sheet').scrollTop=0;
   $('detail').classList.add('open');
   $('closeBtn').onclick=closeDetail;
