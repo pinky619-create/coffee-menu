@@ -26,7 +26,7 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 <body>
 
 <style>
-.hero{flex:none;position:relative;height:clamp(104px,17vh,160px);background:var(--dark);color:#fff;display:flex;align-items:center;overflow:hidden}
+.hero{flex:none;position:relative;height:clamp(96px,14vh,140px);background:var(--dark);color:#fff;display:flex;align-items:center;overflow:hidden}
 .hero img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:center 40%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 38%,rgba(36,28,23,.55) 58%,rgba(36,28,23,0) 80%)}
 .ht{position:relative;z-index:1;padding:0 max(5vw,24px);max-width:72%}
@@ -34,6 +34,8 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .ja .ht h1{font-size:clamp(22px,2.8vw,32px)}
 .ht h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.15;font-weight:700;letter-spacing:.06em}
 .ht p{margin:8px 0 0;font:600 clamp(13px,1.4vw,17px)/1.35 Montserrat,sans-serif;letter-spacing:.12em}
+.hero .emb{position:absolute;z-index:2;left:auto;right:calc(max(3vw,16px) + 236px);top:50%;width:clamp(84px,13vh,112px);height:auto;object-fit:contain;transform:translateY(-50%);filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));opacity:0;transition:opacity .3s}
+.hero .emb.on{opacity:1}
 .lang{position:absolute;z-index:2;top:20px;right:max(3vw,16px);display:flex;background:rgba(20,15,12,.55);border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden;backdrop-filter:blur(6px)}
 .lang button{min-width:72px;height:48px;color:#fff;font-weight:600;text-align:center}
 .lang button[aria-pressed=true]{background:#fff;color:var(--dark)}
@@ -44,6 +46,7 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
     <h1 id="t1">臺灣精品莊園 手沖咖啡</h1>
     <p id="t2">Taiwan Specialty Estate Pour Over</p>
   </div>
+  <img class="emb" id="emb" src="data:image/webp;base64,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" alt="2026 Taiwan Coffee Auction Winner">
   <div class="lang" role="group" aria-label="Language">
     <button data-l="zh" aria-pressed="true">中文</button>
     <button data-l="en" aria-pressed="false">EN</button>
@@ -60,7 +63,7 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .list{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-template-rows:repeat(var(--rows,3),minmax(0,1fr));column-gap:56px;padding:0 max(5vw,24px);transition:opacity .2s}
 .list.fade{opacity:0}
 @media(max-height:780px){.list .item{padding:4px 0}}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:16px;padding:clamp(6px,1.4vh,16px) 0;overflow:hidden;border-bottom:1.5px dashed var(--line);width:100%}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:16px;padding:clamp(4px,1vh,12px) 0;overflow:hidden;border-bottom:1.5px dashed var(--line);width:100%}
 .item:active{background:var(--soft)}
 .badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:2px;line-height:1.3;font-size:13px;color:var(--brown)}
 .badge b{background:var(--brown);color:#fff;border-radius:999px;padding:1px 10px;font:600 13px Montserrat,sans-serif}
@@ -69,7 +72,9 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .item h3{margin:0;font-size:clamp(19px,2.8vh,23px);line-height:1.25;line-height:1.3;font-weight:700;letter-spacing:.03em}
 .sub{font:700 15px/1.35 Montserrat,sans-serif;letter-spacing:.05em;margin-top:2px}
 .meta{margin-top:clamp(2px,.7vh,6px);font-size:15px}
-.item .sub,.item .meta,.item .flv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .sub{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .meta,.item .flv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-ui .item .meta,.en-ui .item .flv,.ja .item .meta,.ja .item .flv{white-space:normal;font-size:13px;line-height:1.35}
 .meta span+span::before{content:"｜";color:var(--line)}
 .flv{margin-top:2px;color:var(--mute);font-size:15px}
 .px{display:grid;grid-template-columns:auto auto;gap:6px 12px;align-content:center;align-items:center;white-space:nowrap}
@@ -77,12 +82,12 @@ button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
 .ja .k,.en-ui .k{width:96px}
 .ja .item h3{font-size:clamp(17px,2.5vh,21px)}
 .ja .badge{margin-bottom:2px}
-.en-ui .item h3{font-size:clamp(17px,2.6vh,21px)}
+.en-ui .item h3{font-size:clamp(16px,2.4vh,19px);line-height:1.18}
 .en-ui .ht h1{font-size:clamp(24px,3vw,36px)}
 .k svg{width:15px;height:15px;flex:none}
 .k.hot{background:#f7e8e1;color:#a2452a}
 .k.iced{background:#e4eef5;color:#2f6589}
-.k.jar,.k.bag{background:#efe7de;color:var(--brown)}
+.k.jar,.k.bag,.k.beans{background:#efe7de;color:var(--brown)}
 .px .v{font:600 20px Montserrat,sans-serif;font-variant-numeric:tabular-nums;text-align:end;color:var(--ink)}
 .px .v small.w{margin:0 0 0 2px}
 .px .v small{font-size:12px;font-weight:500;color:var(--mute);margin-inline-end:3px}
@@ -148,12 +153,12 @@ footer{flex:none;display:flex;align-items:center;justify-content:space-between;g
    id：每支豆子的代號，不可重複
    show：true＝上架；false＝售完（直接從菜單消失）
    tags：'rec'＝推薦、'new'＝新品，可都放、都不放
-   hot / iced / jar / bag：熱、冰、豆罐、豆袋售價（某項不賣就填 null 或不寫）
+   hot / iced / beans / jar / bag：熱、冰、咖啡豆、豆罐、豆袋售價（beansW 等為重量）（某項不賣就填 null 或不寫）
    排序：競標批次（有 rank 的）放第一頁，精選莊園放後面；同一類依熱飲價格由高到低
    ============================================================ */
 const BEANS = [
 /* ---- 現有手沖咖啡（award 可留空 null；沒有故事的品項，詳細頁會自動略過該段） ---- */
-{id:'M01',show:true,tags:[],hot:360,iced:380,jar:1680,jarW:'100g',alt:'1,300m',
+{id:'M01',show:true,tags:[],hot:360,iced:380,jar:1680,jarW:'100g',alt:'1300m',
  award:{zh:'2026 最佳台灣咖啡公開賽 優勝',en:'Best of Taiwan 26 Winner',ja:'2026 ベスト・オブ・台湾 優勝'},
  name:{zh:'嘉義・阿里山・特富野・皇家藝伎莊園',en:'Taiwan Alishan, Royal Geisha Estate',ja:'台湾阿里山・皇家ゲイシャコーヒー'},
  origin:{zh:'台灣・阿里山',en:'Alishan, Taiwan',ja:'台湾・阿里山'},
@@ -165,7 +170,7 @@ const BEANS = [
  intro:{zh:'這支是 Best of Taiwan 2026 優勝豆款。來自阿里山特富野皇家莊園，海拔約1,300公尺，以藝伎品種進行蜜處理。整體帶有細緻花香與香瓜果香，伴隨蜂蜜般的柔和甜感，尾韻帶有香草氣息，風味細緻且甜感明顯，很適合想體驗台灣高山精品藝伎的客人。',
   en:'A Best of Taiwan 2026 winner from the Royal Estate in Tefuye, Alishan, grown at about 1,300 m — a honey-processed Geisha. Delicate florals and melon fruitiness meet a soft, honey-like sweetness, finishing with a touch of vanilla. Refined and clearly sweet, it is perfect for experiencing Taiwan’s high-mountain specialty Geisha.',
   ja:'ベスト・オブ・台湾 2026 優勝豆。阿里山・特富野の皇家農園、標高約1,300mで育ったゲイシャのハニープロセスです。繊細な花の香りとメロンの果実味に、ハチミツのようなやわらかな甘さ、余韻にはバニラの香り。繊細で甘みがはっきりしており、台湾の高山スペシャルティ・ゲイシャを味わいたい方にぴったりです。'}},
-{id:'M02',show:true,tags:[],hot:320,iced:340,jar:null,alt:'1,200m',award:null,
+{id:'M02',show:true,tags:[],hot:320,iced:340,jar:null,alt:'1200m',award:null,
  name:{zh:'嘉義・阿里山・仙井咖啡莊園',en:'Taiwan Alishan, Xianjing Coffee Estate',ja:'台湾阿里山・仙井コーヒー荘園'},
  origin:{zh:'台灣・阿里山',en:'Alishan, Taiwan',ja:'台湾・阿里山'},
  variety:{zh:'藝伎',en:'Geisha',ja:'ゲイシャ種'},process:{zh:'水洗',en:'Washed Process',ja:'ウォッシュド'},
@@ -176,7 +181,7 @@ const BEANS = [
  intro:{zh:'這支來自阿里山仙井咖啡莊園的藝伎水洗豆，帶有蜜桃的柔和果香與焦糖甜感，後段可以感受到蜜香紅茶般的細緻茶韻，整體甜感圓潤、風味乾淨，很適合喜歡茶感與柔和果香的客人。',
   en:'A washed Geisha from Xianjing Coffee Estate in Alishan, with soft peach fruitiness and caramel sweetness, followed by a delicate honey-black-tea character. Rounded, sweet and clean — ideal if you enjoy tea-like coffees with gentle fruit.',
   ja:'阿里山・仙井コーヒー荘園のゲイシャ ウォッシュド。桃のやわらかな果実感とキャラメルの甘さに、後半は蜜香紅茶のような繊細な茶の余韻。丸みのある甘さとクリーンな味わいで、紅茶感ややさしい果実味がお好きな方におすすめです。'}},
-{id:'M03',show:true,tags:[],hot:220,iced:240,jar:null,bag:900,bagW:'225g',alt:'2,300m',award:null,
+{id:'M03',show:true,tags:[],hot:220,iced:240,jar:null,bag:900,bagW:'225g',alt:'2300m',award:null,
  name:{zh:'哥倫比亞 花境處理站',en:'Colombia, Nariño Floral Station',ja:'コロンビア ナリーニョ花境処理場'},
  origin:{zh:'南美洲・哥倫比亞・娜玲瓏（Nariño）',en:'Nariño, Colombia, South America',ja:'南米・コロンビア・ナリーニョ'},
  variety:{zh:'藝伎',en:'Geisha',ja:'ゲイシャ種'},process:{zh:'水洗',en:'Washed Process',ja:'ウォッシュド'},
@@ -188,66 +193,66 @@ const BEANS = [
   en:'A washed Geisha grown at 2,300 m in Colombia, with lavender and bergamot aromas and an Earl Grey–like tea character. Clean and delicate overall — ideal if you enjoy floral, tea-like coffees.',
   ja:'コロンビア標高2,300mで育ったゲイシャのウォッシュド。ラベンダーとベルガモットの香りに、アールグレイのような紅茶感。全体にクリーンで繊細、花の香りや紅茶のようなコーヒーがお好きな方におすすめです。'}},
 /* ---- 2026 臺灣咖啡國際競標邀請賽 拍賣批次 ---- */
-{id:'T013',show:true,tags:[],rank:'01',lot:'T013',hot:1000,iced:1020,jar:6500,alt:'1,300m',harvest:'2026.03–04',producer:'林言謙',
- name:{zh:'向陽台灣咖啡',en:'Sunlit Taiwan Coffee Farm',ja:'向陽台湾コーヒー'},
+{id:'T013',show:true,tags:[],rank:'01',lot:'T013',hot:1000,iced:1020,beans:6500,beansW:'100g',roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},alt:'1300m',harvest:'2026.03–04',producer:'林言謙',
+ name:{zh:'南投 國姓 向陽台灣咖啡',en:'Guoxing, Nantou, Taiwan Sunlit Taiwan Coffee Farm',ja:'台湾・南投県国姓郷 向陽コーヒー庄園'},
  origin:{zh:'南投縣國姓鄉',en:'Guoxing, Nantou',ja:'南投県 国姓郷'},
- variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ'},process:{zh:'蜜處理',en:'Honey',ja:'ハニープロセス'},
- flavor:{zh:['花香','柑橘','杏桃','紅茶'],en:['Floral','Citrus','Apricot','Black Tea'],ja:['フローラル','柑橘','アプリコット','紅茶']},
+ variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ種'},process:{zh:'蜜處理',en:'Honey Process',ja:'ハニープロセス'},
+ flavor:{zh:['花香', '甜橙', '杏桃', '紅茶'],en:['Floral', 'Sweet Orange', 'Apricot', 'Black tea'],ja:['フローラル', 'スイートオレンジ', 'アプリコット', '紅茶']},
  story:{zh:'921 強震後，九份二山滿目瘡痍，林言謙在土石堆中發現一株咖啡苗，成為他開始種植咖啡、創立向陽臺灣咖啡的起點。2020 年在海拔約 1,320 公尺的武界開拓第三個種植園區，此後兩度榮獲 COE Taiwan 總統獎。向陽不施用除草劑，以有機肥養護土壤；林言謙也擔任在地咖啡產銷班班長，與咖啡農友分享經驗、共同成長。',
   en:'After the 1999 earthquake devastated Jiufen Ershan, the farmer found a single coffee seedling in the rubble — the start of Sunlit Taiwan Coffee. In 2020 he opened a third plot at about 1,320 m in Wujie, and the farm has since twice won the COE Taiwan Presidential Award. No herbicides are used and the soil is fed with organic fertilizer. As head of the local coffee growers’ group, he shares his experience with fellow farmers.',
   ja:'1999 年の大地震で荒れ果てた九份二山で、生産者は土砂の中から一本のコーヒーの苗を見つけ、それが向陽台湾コーヒー誕生のきっかけとなりました。2020 年に標高約 1,320m の武界に第三の農園を開き、COE Taiwan 総統賞を二度受賞。除草剤を使わず有機肥料で土を育て、地元のコーヒー生産組合の班長として仲間と経験を分かち合っています。'},
  proc:{zh:'去皮後預乾 6 小時、室內發酵 48 小時，再以 35°C 每日乾燥 6 小時、共 14 天；冷藏後熟 2 個月後脫殼，低溫保存。',
   en:'Pre-dried 6 h after pulping, fermented indoors 48 h, then dried at 35°C for 6 h a day over 14 days; rested 2 months in cold storage before hulling, kept at low temperature.',
   ja:'果肉除去後 6 時間予備乾燥、室内で 48 時間発酵。35°C で 1 日 6 時間、計 14 日間乾燥し、冷蔵で 2 か月熟成後に脱殻、低温保存。'}},
-{id:'T012',show:true,tags:[],rank:'03',lot:'T012',hot:600,iced:620,jar:3500,alt:'1,400m',harvest:'2025.11、2026.04',producer:'吳振宏',
- name:{zh:'森悅高峰咖啡莊園',en:'Sen-Yue High Peak',ja:'森悦高峰コーヒー農園'},
+{id:'T012',show:true,tags:[],rank:'03',lot:'T012',hot:600,iced:620,beans:3500,beansW:'100g',roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},alt:'1400m',harvest:'2025.11、2026.04',producer:'吳振宏',
+ name:{zh:'南投 仁愛 森悅高峰咖啡莊園',en:'Ren’ai, Nantou, Taiwan Sen-Yue High Pk.',ja:'台湾・南投県仁愛郷 センユエガオフォン珈琲荘園'},
  origin:{zh:'南投縣仁愛鄉',en:'Ren’ai, Nantou',ja:'南投県 仁愛郷'},
- variety:{zh:'SL34',en:'SL34',ja:'SL34'},process:{zh:'水洗',en:'Washed',ja:'ウォッシュト'},
- flavor:{zh:['柑橘','黑莓','蜜餞','黑巧克力'],en:['Citrus','Blackberry','Candied Fruit','Dark Chocolate'],ja:['柑橘','ブラックベリー','砂糖漬けフルーツ','ダークチョコレート']},
+ variety:{zh:'SL34',en:'SL34',ja:'SL34'},process:{zh:'水洗',en:'Washed Process',ja:'ウォッシュド'},
+ flavor:{zh:['柑橘', '黑莓', '蜜餞', '黑巧克力'],en:['Citrus', 'Blackberry', 'Candied Fruit', 'Dark Chocolate'],ja:['シトラス', 'ブラックベリー', '砂糖漬けフルーツ', 'ダークチョコレート']},
  story:{zh:'森悅高峰咖啡莊園位於南投縣仁愛鄉高峰山，園區採林下栽培咖啡，在生產之餘盡可能保留山林原有樣貌。莊主種植 SL34 與藝伎，以友善土地為經營方向，希望讓人從一杯咖啡感受山林氣息；這份理念也獲得 2024 年永續示範莊園獎肯定。',
   en:'Located on Gaofeng Mountain in Ren’ai, Nantou, the estate grows coffee under the forest canopy, keeping the mountain as close to its natural state as possible. Planted with SL34 and Gesha and farmed with care for the land, it hopes each cup carries the feel of the forest — an approach recognized with a 2024 Sustainable Model Estate award.',
   ja:'南投県仁愛郷・高峰山にある農園。森の木陰でコーヒーを栽培し、山林本来の姿をできるだけ残しています。SL34 とゲイシャを育て、土地にやさしい栽培を大切に。一杯から森の空気を感じてほしいという理念は、2024 年サステナブル模範農園賞にも選ばれました。'},
  proc:{zh:'封蓋塑膠桶中 15°C 微厭氧發酵 60 小時，35°C 層架乾燥 12 天；脫殼生豆真空包裝，16–18°C 保存。',
   en:'Micro-anaerobic fermentation in sealed tanks at 15°C for 60 h, dried on racks at 35°C for 12 days; hulled, vacuum-packed and stored at 16–18°C.',
   ja:'密閉タンクで 15°C・60 時間の微嫌気発酵、35°C の棚で 12 日間乾燥。脱殻後に真空包装し 16–18°C で保存。'}},
-{id:'T026-A',show:true,tags:[],rank:'05',lot:'T026-A',hot:450,iced:470,jar:2500,alt:'1,300m',harvest:'2026.04',producer:'黃玉芳',
- name:{zh:'皇家藝伎莊園',en:'Royal Geisha Estate',ja:'ロイヤルゲイシャ農園'},
+{id:'T026-A',show:true,tags:[],rank:'05',lot:'T026-A',hot:450,iced:470,beans:2500,beansW:'100g',roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},alt:'1300m',harvest:'2026.04',producer:'黃玉芳',
+ name:{zh:'嘉義 阿里山 皇家藝伎莊園',en:'Alishan, Chiayi, Taiwan Royal Geisha Estate',ja:'台湾・嘉義県阿里山郷 皇家ゲイシャコーヒー庄園'},
  origin:{zh:'阿里山特富野',en:'Tefuye, Alishan',ja:'阿里山 特富野'},
- variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ'},process:{zh:'日曬',en:'Natural',ja:'ナチュラル'},
- flavor:{zh:['茉莉花','佛手柑','綠茶'],en:['Jasmine','Bergamot','Green Tea'],ja:['ジャスミン','ベルガモット','緑茶']},
+ variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ種'},process:{zh:'日曬',en:'Natural Process',ja:'ナチュラル'},
+ flavor:{zh:['茉莉花', '佛手柑', '綠茶'],en:['Jasmine', 'Fingered Citron', 'Green Tea'],ja:['ジャスミン', '仏手柑', '緑茶']},
  story:{zh:'皇家藝伎莊園以藝伎品種辨識與品質管理為核心，對園內咖啡樹進行 DNA 檢測並持續篩選植株，以維護品種純度。咖啡樹間也種植百香果、樹番茄、李子與柿子，增添園區生態層次。莊園結合基因檢測、栽培管理與日曬處理，專注呈現藝伎的品種特色與風味。',
   en:'The estate centers on verifying the Gesha variety and managing quality: trees are DNA-tested and continually selected to keep the variety pure. Passion fruit, tamarillo, plum and persimmon grow among the coffee for a richer ecosystem. Genetic testing, careful cultivation and natural processing come together to show Gesha’s true character.',
   ja:'ゲイシャ品種の識別と品質管理を軸に、園内の木に DNA 検査を行い選抜を続けて品種の純度を守っています。コーヒーの木の間にはパッションフルーツ、タマリロ、スモモ、柿を植え、生態系を豊かに。遺伝子検査、栽培管理、ナチュラル精製を組み合わせ、ゲイシャらしい個性と風味を表現しています。'},
  proc:{zh:'日照或併用平盤機械乾燥 30 天、約 38°C；脫殼生豆真空包裝，13°C 冷藏。',
   en:'Sun-dried, or combined with flat-bed mechanical drying at about 38°C, for 30 days; hulled, vacuum-packed and refrigerated at 13°C.',
   ja:'天日、または約 38°C の平床式乾燥機を併用して 30 日間乾燥。脱殻後に真空包装し 13°C で冷蔵。'}},
-{id:'T020',show:true,tags:[],rank:'12',lot:'T020',hot:360,iced:380,jar:2500,alt:'1,200m',harvest:'2026.04',producer:'許定燁',
- name:{zh:'卓武山咖啡農場',en:'Zhuo Wu Mountain Coffee Farm',ja:'卓武山コーヒー農場'},
+{id:'T020',show:true,tags:[],rank:'12',lot:'T020',hot:360,iced:380,beans:2500,beansW:'100g',roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},alt:'1300m',harvest:'2026.04',producer:'許定燁',
+ name:{zh:'嘉義 阿里山 卓武山咖啡農場',en:'Alishan, Chiayi, Taiwan Zhuo Wu Mountain Coffee Farm',ja:'台湾・嘉義県阿里山郷 ジュオウサン・コーヒー・グランジ'},
  origin:{zh:'阿里山',en:'Alishan',ja:'阿里山'},
- variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ'},process:{zh:'日曬',en:'Natural',ja:'ナチュラル'},
- flavor:{zh:['黑糖','烘焙花生','穀物','雪松'],en:['Brown Sugar','Roasted Peanut','Grain','Cedar'],ja:['黒糖','ローストピーナッツ','穀物','シダー']},
+ variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ種'},process:{zh:'日曬',en:'Natural Process',ja:'ナチュラル'},
+ flavor:{zh:['黑糖', '烘焙花生', '穀物', '雪松'],en:['Brown Sugar', 'Roasted Peanut', 'Cereal', 'Cedar'],ja:['黒糖', '素焼きピーナッツ', 'こくもつ', 'シダー']},
  story:{zh:'卓武山咖啡農場位於嘉義縣阿里山鄉茶山村，原以高山烏龍茶為主，2001 年開始轉作咖啡。農場從育苗、栽培、採收到後製與烘焙一手包辦，種植鐵比卡、SL34、藝伎與紫葉等品種，並依批次調整後製方式，讓咖啡呈現品種與產地的差異。',
   en:'Located in Chashan Village, Alishan, the farm grew high-mountain oolong tea before turning to coffee in 2001. It handles everything from seedlings and cultivation to harvest, processing and roasting, growing Typica, SL34, Gesha and Purple-leaf, and adjusts processing lot by lot to bring out each variety and terroir.',
   ja:'嘉義県阿里山郷・茶山村にあり、もとは高山烏龍茶の産地でしたが、2001 年にコーヒー栽培へ転換。育苗から栽培、収穫、精製、焙煎まで一貫して手がけ、ティピカ、SL34、ゲイシャ、パープルリーフなどを栽培。ロットごとに精製方法を変え、品種と土地の違いを表現しています。'},
  proc:{zh:'70°C 熱衝擊 20 分鐘，冷卻後真空袋發酵 24 小時，再於 50°C、濕度 99% 厭氧發酵 72 小時；機械乾燥 8 小時加日曬 20 天，生豆袋裝常溫保存。',
   en:'Thermal shock at 70°C for 20 min, then 24 h fermentation in vacuum bags, followed by 72 h anaerobic fermentation at 50°C and 99% humidity; 8 h mechanical drying plus 20 days in the sun, stored in bags at room temperature.',
   ja:'70°C で 20 分間のサーマルショック後、真空袋で 24 時間発酵。さらに 50°C・湿度 99% で 72 時間嫌気発酵。機械乾燥 8 時間と天日乾燥 20 日、常温で袋保存。'}},
-{id:'T030',show:true,tags:[],rank:'15',lot:'T030',hot:700,iced:720,jar:4500,alt:'1,300m',harvest:'2026.04',producer:'方政倫',
- name:{zh:'鄒築園',en:'ZouZhouYuan',ja:'鄒築園'},
+{id:'T030',show:true,tags:[],rank:'15',lot:'T030',hot:700,iced:720,beans:4500,beansW:'100g',roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},alt:'1300m',harvest:'2026.04',producer:'方政倫',
+ name:{zh:'嘉義 阿里山 鄒築園',en:'Alishan, Chiayi, Taiwan Zouzhouyuan',ja:'台湾・嘉義県阿里山郷 鄒築園'},
  origin:{zh:'阿里山',en:'Alishan',ja:'阿里山'},
- variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ'},process:{zh:'水洗',en:'Washed',ja:'ウォッシュト'},
- flavor:{zh:['金銀花','茉莉花','柑橘','紅茶'],en:['Honeysuckle','Jasmine','Citrus','Black Tea'],ja:['スイカズラ','ジャスミン','柑橘','紅茶']},
+ variety:{zh:'藝伎',en:'Gesha',ja:'ゲイシャ種'},process:{zh:'水洗',en:'Washed Process',ja:'ウォッシュド'},
+ flavor:{zh:['金銀花', '茉莉花', '柑橘', '紅茶'],en:['Honeysuckle', 'Jasmine', 'Citrus', 'Black Tea'],ja:['スイカズラ', 'ジャスミン', 'シトラス', '紅茶']},
  story:{zh:'位於阿里山的鄒築園，是鄒族園主將高山茶園轉作咖啡、一步步實踐種植理想的所在。二十多年來持續探索適合臺灣山區的咖啡栽培方式，園內保存並完成基因鑑定的咖啡品種超過七十種，展現對多樣性與風味的重視。',
   en:'In Alishan, ZouZhouYuan is where a Tsou owner turned a high-mountain tea garden into coffee, step by step. For over twenty years he has explored how to grow coffee in Taiwan’s mountains, and the farm keeps more than seventy genetically verified varieties — a commitment to diversity and flavor.',
   ja:'阿里山の鄒築園は、ツォウ族の園主が高山茶の茶園をコーヒー園へと転換し、理想を一歩ずつ形にしてきた場所。20 年以上にわたり台湾の山地に合う栽培法を探り、遺伝子鑑定済みの品種を 70 種以上保存。多様性と風味へのこだわりが表れています。'},
  proc:{zh:'35°C 溫室乾燥，帶殼袋裝常溫保存，脫殼後冷藏。',
   en:'Greenhouse-dried at 35°C, stored in parchment in bags at room temperature, refrigerated after hulling.',
   ja:'35°C の温室で乾燥。パーチメントのまま常温で袋保存し、脱殻後は冷蔵。'}},
-{id:'T004',show:true,tags:[],rank:'18',lot:'T004',hot:250,iced:270,jar:1250,alt:'900m',harvest:'2026.02',producer:'李庭逸',
- name:{zh:'島鄉咖啡',en:'Hometown Island Coffee Manor',ja:'島郷コーヒー'},
+{id:'T004',show:true,tags:[],rank:'18',lot:'T004',hot:250,iced:270,beans:1250,beansW:'100g',roast:{zh:'淺焙',en:'Light Roast',ja:'浅煎り'},alt:'900m',harvest:'2026.02',producer:'李庭逸',
+ name:{zh:'南投 水里 島鄉咖啡',en:'Shuili, Nantou, Taiwan Hometown Island Coffee Manor',ja:'台湾・南投県水里郷 島鄉コーヒー農園'},
  origin:{zh:'南投縣水里鄉',en:'Shuili, Nantou',ja:'南投県 水里郷'},
- variety:{zh:'紅波旁',en:'Red Bourbon',ja:'レッドブルボン'},process:{zh:'蜜處理',en:'Honey',ja:'ハニープロセス'},
- flavor:{zh:['柑橘','青梅','山楂','黑巧克力'],en:['Citrus','Green Plum','Hawthorn','Dark Chocolate'],ja:['柑橘','青梅','サンザシ','ダークチョコレート']},
+ variety:{zh:'紅波旁',en:'Red Bourbon',ja:'ゲイシャ種'},process:{zh:'蜜處理',en:'Honey Process',ja:'ハニープロセス'},
+ flavor:{zh:['柑橘', '青梅', '山楂', '黑巧克力'],en:['Citrus', 'Green Plum', 'Hawthorn', 'Dark Chocolate'],ja:['シトラス', '青梅', 'サンザシ', 'ダークチョコレート']},
  story:{zh:'島鄉咖啡莊園位於南投縣水里鄉新山村，坐落玉山山脈北側，海拔約 800–920 公尺。莊園保留石頭自然散落的原始地形、不刻意整地，並以友善農法維護生物多樣性；栽種臺灣老品種紅波旁，產品批次可溯源。',
   en:'Set in Xinshan Village, Shuili, on the northern side of the Yushan range at about 800–920 m. The farm keeps its natural rocky terrain without levelling and uses eco-friendly methods to protect biodiversity. It grows Red Bourbon, a long-established variety in Taiwan, with fully traceable lots.',
   ja:'南投県水里郷・新山村、玉山山脈の北側、標高約 800–920m に位置。石が点在する元の地形をそのまま残し、環境にやさしい農法で生物多様性を守っています。台湾の古い品種レッドブルボンを栽培し、ロットごとにトレーサビリティを確保。'},
@@ -258,13 +263,13 @@ const BEANS = [
 
 const UI={
  zh:{t1:'臺灣精品莊園 手沖咖啡',sec:'本季手沖咖啡',auc:'2026 臺灣國際競標',all:'全部',rec:'推薦',new:'新品',
-  hot:'熱',iced:'冰',jar:'豆罐',bag:'豆袋',roastL:'烘焙度',tasting:'風味描述',tasteL:'口感',finishL:'尾韻',introL:'風味介紹',g_auc:'2026 臺灣咖啡國際競標邀請賽・拍賣批次',g_sel:'精選莊園手沖',tap:'點選查看莊園故事',origin:'產區',producer:'生產者',alt:'海拔',variety:'品種',process:'處理法',harvest:'採收',lot:'批次',
+  hot:'熱',iced:'冰',jar:'豆罐',bag:'豆袋',beans:'咖啡豆',roastL:'烘焙度',tasting:'風味描述',tasteL:'口感',finishL:'尾韻',introL:'風味介紹',g_auc:'2026 臺灣咖啡國際競標邀請賽・拍賣批次',g_sel:'精選莊園手沖',tap:'點選查看莊園故事',origin:'產區',producer:'生產者',alt:'海拔',variety:'品種',process:'處理法',harvest:'採收',lot:'批次',
   story:'莊園特色與故事',proc:'處理細節',empty:'目前沒有符合的品項',foot:'價格以現場為準，點餐與結帳請洽服務人員。',close:'關閉'},
  en:{t1:'Taiwan Specialty Estate Pour Over',sec:'This Season’s Pour Over',auc:'2026 Taiwan Auction',all:'All',rec:'Recommended',new:'New',
-  hot:'Hot',iced:'Iced',jar:'Bean Jar',bag:'Bean Bag',roastL:'Roast',tasting:'Tasting Notes',tasteL:'Palate',finishL:'Finish',introL:'About This Coffee',g_auc:'2026 Taiwan Coffee International Auction · Lots',g_sel:'Estate Selection',tap:'Tap for the estate story',origin:'Origin',producer:'Producer',alt:'Altitude',variety:'Variety',process:'Process',harvest:'Harvest',lot:'Lot',
+  hot:'Hot',iced:'Iced',jar:'Bean Jar',bag:'Bean Bag',beans:'Beans',roastL:'Roast',tasting:'Tasting Notes',tasteL:'Palate',finishL:'Finish',introL:'About This Coffee',g_auc:'2026 Taiwan Coffee International Auction · Lots',g_sel:'Estate Selection',tap:'Tap for the estate story',origin:'Origin',producer:'Producer',alt:'Altitude',variety:'Variety',process:'Process',harvest:'Harvest',lot:'Lot',
   story:'About the estate',proc:'Processing',empty:'No items match',foot:'Prices are subject to change. Please order and pay with our staff.',close:'Close'},
  ja:{t1:'台湾スペシャルティ農園 ハンドドリップ',sec:'今季のハンドドリップ',auc:'2026 台湾オークション',all:'すべて',rec:'おすすめ',new:'新商品',
-  hot:'ホット',iced:'アイス',jar:'豆（缶）',bag:'豆（袋）',roastL:'焙煎度',tasting:'テイスティング',tasteL:'口当たり',finishL:'余韻',introL:'このコーヒーについて',g_auc:'2026 台湾コーヒー国際オークション・出品ロット',g_sel:'厳選農園ハンドドリップ',tap:'タップして農園ストーリーを見る',origin:'産地',producer:'生産者',alt:'標高',variety:'品種',process:'精製',harvest:'収穫',lot:'ロット',
+  hot:'ホット',iced:'アイス',jar:'豆（缶）',bag:'豆（袋）',beans:'コーヒー豆',roastL:'焙煎度',tasting:'テイスティング',tasteL:'口当たり',finishL:'余韻',introL:'このコーヒーについて',g_auc:'2026 台湾コーヒー国際オークション・出品ロット',g_sel:'厳選農園ハンドドリップ',tap:'タップして農園ストーリーを見る',origin:'産地',producer:'生産者',alt:'標高',variety:'品種',process:'精製',harvest:'収穫',lot:'ロット',
   story:'農園の特徴とストーリー',proc:'精製の詳細',empty:'該当する商品がありません',foot:'価格は店頭表示をご確認ください。ご注文・お会計はスタッフまでお声がけください。',close:'閉じる'}
 };
 const GROUP_ORDER=['auc','sel'];  // 頁面順序：auc＝競標批次、sel＝精選莊園
@@ -287,6 +292,7 @@ const ICO={
  hot:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 7h8v3.5A3.5 3.5 0 0 1 7.5 14h-1A3.5 3.5 0 0 1 3 10.5z"/><path d="M11 8.2h1.2a1.6 1.6 0 0 1 0 3.2H11"/><path d="M5.5 2.2c-.6.8.6 1.4 0 2.6M8.5 2.2c-.6.8.6 1.4 0 2.6"/></svg>',
  iced:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M2.4 11.25l11.2-6.5"/><path d="M6.4 2.6 8 4l1.6-1.4M6.4 13.4 8 12l1.6 1.4"/></svg>',
  bag:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4.5 4h7l1 9.5H3.5z"/><path d="M4.5 4 5.5 2h5l1 2"/><path d="M6.3 9.2c1-.9 2.4-.9 3.4 0" stroke-linecap="round"/></svg>',
+ beans:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="8" cy="8" rx="4.6" ry="6.2" transform="rotate(30 8 8)"/><path d="M6.2 3.2c2.4 2 1.2 7.4 3.6 9.6" stroke-linecap="round"/></svg>',
  jar:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="8" cy="8" rx="4.6" ry="6.2" transform="rotate(30 8 8)"/><path d="M6.2 3.2c2.4 2 1.2 7.4 3.6 9.6" stroke-linecap="round"/></svg>'};
 const lab=(k,t)=>`<span class="k ${k}">${ICO[k]}${t[k]}</span>`;
 const badge=(b,t)=>{const a=b.rank?`<span>${t.auc}</span><b>Rank ${esc(b.rank)}</b>`:b.award?`<b>${esc(b.award[lang])}</b>`:'';const g=tags(b,t);return a||g?`<div class="badge">${a}${g}</div>`:'';};
@@ -294,7 +300,7 @@ const nt=n=>`<small>NT$</small>${n.toLocaleString()}`;
 const ntw=(b,k)=>nt(b[k])+(b[k+'W']?`<small class="w">/${esc(b[k+'W'])}</small>`:'');
 
 function prices(b,t){
-  return ['hot','iced','jar','bag'].filter(k=>b[k]!=null).map(k=>`${lab(k,t)}<span class="v">${ntw(b,k)}</span>`).join('');
+  return ['hot','iced','beans','jar','bag'].filter(k=>b[k]!=null).map(k=>`${lab(k,t)}<span class="v">${ntw(b,k)}</span>`).join('');
 }
 function tags(b,t){
   return b.tags.map(g=>`<span class="tg ${g==='new'?'new':''}">${t[g]}</span>`).join('');
@@ -318,6 +324,7 @@ function render(){
   $('list').style.setProperty('--cols',L.cols);$('list').style.setProperty('--rows',L.rows);
   const list=PG[page].its;
   $('sec').textContent=PG[page].g?t['g_'+PG[page].g]:t.sec;
+  $('emb').classList.toggle('on',PG[page].g==='auc');
   $('nav').hidden=pages<2;
   $('dots').innerHTML=Array.from({length:pages},(_,k)=>`<i class="${k===page?'on':''}"></i>`).join('');
   $('prev').disabled=page===0;$('next').disabled=page===pages-1;
@@ -355,7 +362,7 @@ function openDetail(i){
    ${b.intro?`<h4>${t.introL}</h4><p>${esc(b.intro[lang])}</p>`:''}
    ${b.story?`<h4>${t.story}</h4><p>${esc(b.story[lang])}</p>`:''}
    ${b.proc?`<h4>${t.proc}</h4><p>${esc(b.proc[lang])}</p>`:''}
-   <div class="px">${['hot','iced','jar','bag'].filter(k=>b[k]!=null).map(k=>`<div>${lab(k,t)}<span class="v">${ntw(b,k)}</span></div>`).join('')}</div>`;
+   <div class="px">${['hot','iced','beans','jar','bag'].filter(k=>b[k]!=null).map(k=>`<div>${lab(k,t)}<span class="v">${ntw(b,k)}</span></div>`).join('')}</div>`;
   $('sheet').scrollTop=0;
   $('detail').classList.add('open');
   $('closeBtn').onclick=closeDetail;
